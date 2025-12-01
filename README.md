@@ -137,40 +137,6 @@ image-split/
 └── 需求.md          # 需求文档
 ```
 
-## 🛠️ 核心实现
-
-### 泛洪填充算法 (Flood Fill)
-
-v2.0 引入了基于栈的泛洪填充算法，用于智能去除背景并保护主体内部颜色：
-
-```javascript
-function applyFloodFill(ctx, width, height) {
-    // 从点击点 (Seed) 开始搜索
-    // 仅处理颜色相似且空间连通的像素
-    // 遇到边界停止，从而保护主体内部区域
-}
-```
-
-### 图片分割算法
-
-```javascript
-// 核心逻辑
-1. 计算每个分块的宽高
-   pieceWidth = image.width / cols
-   pieceHeight = image.height / rows
-
-2. 遍历顺序：从上到下，从左到右
-   for (row = 0; row < rows; row++)
-     for (col = 0; col < cols; col++)
-
-3. 使用 Canvas API 提取图片块
-   ctx.drawImage(image, sx, sy, sw, sh, dx, dy, dw, dh)
-
-4. 转换为 PNG Blob
-   canvas.toBlob(callback, 'image/png')
-
-5. 文件命名：count_row_col.png
-```
 
 ### ZIP 打包
 
