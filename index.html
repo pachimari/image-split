@@ -56,15 +56,35 @@
                 </div>
             </section>
 
-            <!-- 实时预览 -->
+            <!-- 实时预览与编辑 -->
             <section class="preview-section" id="previewSection" style="display: none;">
-                <h2>预览效果</h2>
+                <div class="section-header">
+                    <h2>预览与编辑</h2>
+                    <div class="bg-remove-controls">
+                        <button class="btn-icon" id="pipetteBtn" title="吸取背景色 (去背景)">
+                            🖌️ 去背景
+                        </button>
+                        <div class="tolerance-control" id="toleranceControl" style="display: none;">
+                            <label>容差:</label>
+                            <input type="range" id="toleranceRange" min="0" max="100" value="5" title="拖动调整">
+                            <input type="number" id="toleranceNumber" min="0" max="100" value="5" title="直接输入数值">
+                        </div>
+                        <button class="btn-text" id="resetBgBtn" style="display: none;">重置</button>
+                    </div>
+                </div>
+
+                <p class="instruction-text">
+                    💡 提示：拖拽红线调整网格 | 点击"去背景"后点击图片去除背景
+                </p>
+
                 <div class="preview-container">
                     <canvas id="previewCanvas"></canvas>
                 </div>
-                <button class="btn-primary" id="splitButton">
-                    🔪 开始分割
-                </button>
+
+                <div class="action-buttons">
+                    <button class="btn-secondary" id="resetGridBtn">重置网格</button>
+                    <button class="btn-primary" id="splitButton">🔪 开始分割</button>
+                </div>
             </section>
 
             <!-- 分割结果 -->
